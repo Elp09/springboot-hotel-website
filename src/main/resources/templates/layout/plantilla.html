@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- Esta es mi primera página HTML dinámica -->
+
+<html  xmlns="http://www.w3.org/1999/xhtml" 
+       xmlns:th="http://www.thymeleaf.org">  <!-- Añadir librerías -->
+    <head th:fragment="head">
+        <title>Hotel Luz de Luna</title>
+        <meta charset="UTF-8"/>
+        <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" rel="stylesheet"/>
+        <link th:href="@{/webjars/font-awesome/css/all.css}" rel="stylesheet"/>
+        <script src="/js/rutinas.js" type="text/javascript"></script>
+        <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+        <script th:src="@{/webjars/popper.js/umd/popper.min.js}"></script>
+        <script th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>    
+        <link th:href="@{/css/style.css}" rel="stylesheet" type="text/css"/><!-- Bootstrap CSS (si no lo tienes) -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"></link>
+
+
+
+
+    </head>
+
+    <body style="background-color: #b9bf9c;">
+        <div class="full-page-container">
+            <header th:fragment="header" class="header sticky-top"> <!-- nombre no importa -->
+                <nav class="navbar navbar-expand-sm navbar-dark navbar-custom">
+                    <div class="container-fluid">
+                        <a th:href="@{/}" class="navbar-brand">Home</a>
+                        <button class="navbar-toggler"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#navbarCollapse">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <div id="navbarCollapse" class="collapse navbar-collapse justify-content-between">
+                            <ul class="navbar-nav">
+                                <li class="nav-item px-2">
+                                    <a class="nav-link" th:href="@{/habitacion/listado}" th:text="#{habitaciones.precios}">
+                                        Habitaciones y precios
+                                    </a>
+                                </li> <!-- px > padding en las x -->
+                                <li class="nav-item px-2">
+                                    <a class="nav-link" th:href="@{/informacion/ubicacion}" th:text="#{informacion.ubicacion}">
+                                        Ubicación
+                                    </a>
+                                </li> <!-- px > padding en las x -->
+                                <li class="nav-item px-2">
+                                    <a class="nav-link" th:href="@{/informacion/actividades}" th:text="#{informacion.actividades}">
+                                        Actividades
+                                    </a>
+                                </li> <!-- px > padding en las x -->
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false" th:text="#{reservar.consultar}">
+                                        Reservar
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-dark">
+                                        <li>
+                                            <a class="dropdown-item" th:href="@{/reserva/agregar}" th:text="#{reservar.consultar}">
+                                                Consultar disponibilidad
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" th:href="@{/pruebas/listado2}" th:text="#{reservar.contacto}">
+                                                Contacto
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item dropdown" sec:authorize="hasRole('ROLE_ADMIN')">
+                                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false" th:text="#{gestion.usuarios}">
+                                        Gestión
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-dark">
+                                        <li>
+                                            <a class="dropdown-item" th:href="@{/usuario/listado}" th:text="#{gestion.usuarios2}">
+                                                Usuarios
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" th:href="@{/reserva/listado}" th:text="#{gestion.verReservas}">
+                                                Ver reservas
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+
+
+                            <ul class="navbar-nav">
+                                <li class="nav-link dropdown">
+                                    <a class="nav-link dropdown-toggle"
+                                       data-bs-toggle="dropdown"
+                                       href="#"
+                                       role="button"
+                                       aria-expanded="false">[[#{plantilla.idioma}]]</a>
+                                    <ul class="dropdown-menu dropdown-menu-dark">
+                                        <li><a class="dropdown-item"
+                                               th:href="@{/(lang=es)}">Español</a>
+                                        </li>
+                                        <li><a class="dropdown-item"
+                                               th:href="@{/(lang=fr)}">Français</a>
+                                        </li>
+                                        <li><a class="dropdown-item"
+                                               th:href="@{/(lang=en)}">English</a>
+                                        </li>
+                                        <li><a class="dropdown-item"
+                                               th:href="@{/(lang=pt)}">Portugais</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <ul class="navbar-nav"
+                                sec:authorize='!isAuthenticated()'>
+                                <li class='nav-item'>
+                                    <a class='nav-menu-link nav-link'
+                                       th:href='@{/login}'>
+                                        <i class="fas fa-right-to-bracket"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                            <ul class="navbar-nav"
+                                sec:authorize='isAuthenticated()'>
+                                <li class='nav-item text-white my-auto'>
+                                    <img th:src="@{${session.imagenUsuario}}"                                      
+                                         height="40" 
+                                         class="rounded-circle"
+                                         alt=""/>
+                                    <span sec:authentication='name'>Jhon</span>
+                                </li>
+                                <li class='nav-item text-white my-auto'>
+                                    <form method="post" 
+                                          th:action='@{/logout}'>
+                                        <button class='btn btn-dark'>
+                                            <i class="fas fa-right-from-bracket"></i> 
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+                <div class="horizontal-bar"></div>
+            </header> <!-- encabezados -->
+        </div>
+        <footer th:fragment="footer" class="p-2 text-dark"><!-- mt = margin top -->
+            <p class="lead text-center">&COPY; Derechos reservados Luz de Luna 2024 </p> <!--lead letra mas grande  -->
+        </footer>
+    </body>
+</html>

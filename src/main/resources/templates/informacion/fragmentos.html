@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<!-- Esta es mi primera página HTML dinámica -->
+
+<html  xmlns="http://www.w3.org/1999/xhtml" 
+       xmlns:th="http://www.thymeleaf.org">  <!-- Añadir librerías -->
+    <head th:fragment="head">
+        <title>Hotel Luz de Luna</title>
+        <meta charset="UTF-8"/>
+
+    </head>
+
+    <body style="background-color: #b9bf9c;">
+        <div class="full-page-container">
+            <section th:fragment="actividades">
+                <div class="my-5"></div> <!-- Adds vertical spacing -->
+                <h1 style="text-align: center">Things to Do in Santa Teresa</h1>
+                <div class="my-5"></div> <!-- Adds vertical spacing -->
+                <div class="d-flex justify-content-between p-3 ">
+                    <!-- Botones organizados verticalmente -->
+                    <div sec:authorize="hasRole('ROLE_ADMIN')" class="child d-flex flex-column gap-1 align-items-start flex-grow-0 me-2" style="min-width: auto; ">
+                        <a th:href="@{/informacion/modifica/1}" class="btn btn-success btn-sm">
+                            <i class="fas fa-pencil"></i> [[#{accion.actualizar}]]
+                        </a>
+                    </div>
+                    <div class="child flex-grow-1 me-2">
+                        <img th:src="@{${informaciones[0].rutaImagen}}" height="300" alt="Beach Activities" />
+                    </div>
+                    <div class="child flex-grow-1 ms-2 hotel-text" style="font-size: 1.5rem; line-height: 1.8; font-family: sans-serif;">
+                        <h2>[[#{actividades.playa.titulo}]]</h2>
+                        <ul>
+                            <li>[[#{actividades.playa.surf}]]</li>
+                            <li>[[#{actividades.playa.natacion}]]</li>
+                            <li>[[#{actividades.playa.tomarSol}]]</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between p-3 ">
+                    <div sec:authorize="hasRole('ROLE_ADMIN')" class="child d-flex flex-column gap-1 align-items-start flex-grow-0 me-2" style="min-width: auto;">
+                        <a th:href="@{/informacion/modifica/2}" class="btn btn-success btn-sm">
+                            <i class="fas fa-pencil"></i> [[#{accion.actualizar}]]
+                        </a>
+                    </div>
+                    <div class="child flex-grow-1 me-2">
+                        <img th:src="@{${informaciones[1].rutaImagen}}" height="300" alt="Outdoor Adventures" />
+                    </div>
+                    <div class="child flex-grow-1 ms-2 hotel-text" style="font-size: 1.5rem; line-height: 1.8; font-family: sans-serif;">
+                        <h2>[[#{aventuras.airelibre.titulo}]]</h2>
+                        <ul>
+                            <li>[[#{aventuras.airelibre.yoga}]]</li>
+                            <li>[[#{aventuras.airelibre.caminatas}]]</li>
+                            <li>[[#{aventuras.airelibre.caballo}]]</li>
+                            <li>[[#{aventuras.airelibre.atv}]]</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between p-3 ">
+                    <div sec:authorize="hasRole('ROLE_ADMIN')" class="child d-flex flex-column gap-1 align-items-start flex-grow-0 me-2" style="min-width: auto;">
+                        <a th:href="@{/informacion/modifica/3}" class="btn btn-success btn-sm">
+                            <i class="fas fa-pencil"></i> [[#{accion.actualizar}]]
+                        </a>
+                    </div>
+                    <div class="child flex-grow-1 me-2">
+                        <img th:src="@{${informaciones[2].rutaImagen}}" height="300" alt="Water Activities" />
+                    </div>
+                    <div class="child flex-grow-1 ms-2 hotel-text" style="font-size: 1.5rem; line-height: 1.8; font-family: sans-serif;">
+                        <h2>[[#{actividades.acuaticas.titulo}]]</h2>
+                        <ul>
+                            <li>[[#{actividades.acuaticas.buceo}]]</li>
+                            <li>[[#{actividades.acuaticas.paddle}]]</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between p-3 ">
+                    <div sec:authorize="hasRole('ROLE_ADMIN')" class="child d-flex flex-column gap-1 align-items-start flex-grow-0 me-2" style="min-width: auto;">
+                        <a th:href="@{/informacion/modifica/4}" class="btn btn-success btn-sm">
+                            <i class="fas fa-pencil"></i> [[#{accion.actualizar}]]
+                        </a>
+                    </div>
+                    <div class="child flex-grow-1 me-2">
+                        <img th:src="@{${informaciones[3].rutaImagen}}" height="300" alt="Nature and Wildlife" />
+                    </div>
+                    <div class="child flex-grow-1 ms-2 hotel-text" style="font-size: 1.5rem; line-height: 1.8; font-family: sans-serif;">
+                        <h2>[[#{naturaleza.vida.titulo}]]</h2>
+                        <ul>
+                            <li>[[#{naturaleza.vida.reserva}]]</li>
+                            <li>[[#{naturaleza.vida.pozas}]]</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between p-3 ">
+                    <div sec:authorize="hasRole('ROLE_ADMIN')" class="child d-flex flex-column gap-1 align-items-start flex-grow-0 me-2" style="min-width: auto;">
+                        <a th:href="@{/informacion/modifica/5}" class="btn btn-success btn-sm">
+                            <i class="fas fa-pencil"></i> [[#{accion.actualizar}]]
+                        </a>
+                    </div>
+                    <div class="child flex-grow-1 me-2">
+                        <img th:src="@{${informaciones[4].rutaImagen}}" height="300" alt="Cultural and Culinary Experiences" />
+                    </div>
+                    <div class="child flex-grow-1 ms-2 hotel-text" style="font-size: 1.5rem; line-height: 1.8; font-family: sans-serif;">
+                        <h2>[[#{experiencias.cultura.titulo}]]</h2>
+                        <ul>
+                            <li>[[#{experiencias.cultura.comida}]]</li>
+                            <li>[[#{experiencias.cultura.compras}]]</li>
+                            <li>[[#{experiencias.cultura.vidaNocturna}]]</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between p-3 ">
+                    <div sec:authorize="hasRole('ROLE_ADMIN')" class="child d-flex flex-column gap-1 align-items-start flex-grow-0 me-2" style="min-width: auto;">
+                        <a th:href="@{/informacion/modifica/6}" class="btn btn-success btn-sm">
+                            <i class="fas fa-pencil"></i> [[#{accion.actualizar}]]
+                        </a>
+                    </div>
+                    <div class="child flex-grow-1 me-2">
+                        <img th:src="@{${informaciones[5].rutaImagen}}" height="300" alt="Day Trips" />
+                    </div>
+                    <div class="child flex-grow-1 ms-2 hotel-text" style="font-size: 1.5rem; line-height: 1.8; font-family: sans-serif;">
+                        <h2>[[#{excursiones.dia.titulo}]]</h2>
+                        <ul>
+                            <li>[[#{excursiones.dia.montezuma}]]</li>
+                            <li>[[#{excursiones.dia.malpais}]]</li>
+                        </ul>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+
+            </section>
+            <!-- 4 Fragmento que se utiliza en la página modifca.html -->
+            <section th:fragment="editarInformacion">
+                <div class="row">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-8">
+
+                        <form method="POST"
+                              th:action="@{/informacion/guardar}" 
+                              th:object="${informacion}"
+                              class="was-validated"                          
+                              enctype="multipart/form-data">
+                            <input type="hidden" name="idInformacion" th:field="*{idInformacion}"/>
+                            <input type="hidden" name="rutaImagen" th:field="*{rutaImagen}"/>
+                            <section th:replace="~{informacion/fragmentos :: botonesEditar}"/>
+                            <div id=details>
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h4>[[#{accion.actualizar}]]</h4>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="mb-3">
+                                                        <label for="descripcion">subpagina</label>
+                                                        <input type="text" class="form-control" 
+                                                               name="subpagina" th:field="*{subpagina}"
+                                                               required="true">
+                                                    </div>
+                                                    Beach Activities
+                                                    <div class="mb-3">
+                                                        <label for="imagen">Imagen</label>
+                                                        <input class="form-control" type="file" name="imagenFile"
+                                                               onchange="readURL(this);" />
+                                                        <img id="blah" th:src="@{${informacion.rutaImagen}}" alt="your image" height="200"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5 Fragmento que se utiliza en el fragmento anterior -->
+            <section th:fragment="botonesEditar">
+                <div class="container py-4 mb-4 bg-light">
+                    <div class="row">
+                        <div class="col-md-4 d-grid">
+                            <a th:href="@{/informacion/actividades}" class="btn btn-primary">
+                                <i class="fas fa-arrow-left"></i> [[#{accion.regresar}]]
+                            </a>
+                        </div>
+                        <div class="col-md-4 d-grid">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-check"></i> [[#{accion.guardar}]]
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section th:fragment="ubicacion">
+                <div class="my-5"></div> <!-- Adds vertical spacing -->
+
+                <h1 style="text-align: center">[[#{ubicacion.titulo}]]</h1>
+                <div class="my-5"></div> <!-- Adds vertical spacing -->
+
+                <!-- By Air -->
+                <div class="d-flex justify-content-between p-3 ">
+                    <div sec:authorize="hasRole('ROLE_ADMIN')" class="child d-flex flex-column gap-1 align-items-start flex-grow-0 me-2" style="min-width: auto;">
+                        <a th:href="@{/informacion/modifica/7}" class="btn btn-success btn-sm">
+                            <i class="fas fa-pencil"></i> [[#{accion.actualizar}]]
+                        </a>
+                    </div>
+                    <div class="child flex-grow-1 me-2">
+                        <img th:src="@{${informaciones[6].rutaImagen}}" height="300" alt="By Air to Santa Teresa" />
+                    </div>
+                    <div class="child flex-grow-1 ms-2 hotel-text" style="font-size: 1.5rem; line-height: 1.8; font-family: sans-serif;">
+                        <h2>[[#{ubicacion.llegar.aereo}]]</h2>
+                        <ul>
+                            <li>[[#{ubicacion.llegar.aereo.descripcion1}]]</li>
+                            <li>[[#{ubicacion.llegar.aereo.descripcion2}]]</li>
+                            <li>[[#{ubicacion.llegar.aereo.descripcion3}]]</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- By Car -->
+                <div class="d-flex justify-content-between p-3 ">
+                    <div sec:authorize="hasRole('ROLE_ADMIN')" class="child d-flex flex-column gap-1 align-items-start flex-grow-0 me-2" style="min-width: auto;">
+                        <a th:href="@{/informacion/modifica/8}" class="btn btn-success btn-sm">
+                            <i class="fas fa-pencil"></i> [[#{accion.actualizar}]]
+                        </a>
+                    </div>
+                    <div class="child flex-grow-1 me-2">
+                        <img th:src="@{${informaciones[7].rutaImagen}}" height="300" alt="By Car to Santa Teresa" />
+                    </div>
+                    <div class="child flex-grow-1 ms-2 hotel-text" style="font-size: 1.5rem; line-height: 1.8; font-family: sans-serif;">
+                        <h2>[[#{ubicacion.llegar.coche}]]</h2>
+                        <ul>
+                            <li>[[#{ubicacion.llegar.coche.descripcion1}]]</li>
+                            <li>[[#{ubicacion.llegar.coche.descripcion2}]]</li>
+                            <li>[[#{ubicacion.llegar.coche.descripcion3}]]</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- By Bus -->
+                <div class="d-flex justify-content-between p-3 ">
+                    <div sec:authorize="hasRole('ROLE_ADMIN')" class="child d-flex flex-column gap-1 align-items-start flex-grow-0 me-2" style="min-width: auto;">
+                        <a th:href="@{/informacion/modifica/9}" class="btn btn-success btn-sm">
+                            <i class="fas fa-pencil"></i> [[#{accion.actualizar}]]
+                        </a>
+                    </div>
+                    <div class="child flex-grow-1 me-2">
+                        <img th:src="@{${informaciones[8].rutaImagen}}" height="300" alt="By Bus to Santa Teresa" />
+                    </div>
+                    <div class="child flex-grow-1 ms-2 hotel-text" style="font-size: 1.5rem; line-height: 1.8; font-family: sans-serif;">
+                        <h2>[[#{ubicacion.llegar.autobus}]]</h2>
+                        <ul>
+                            <li>[[#{ubicacion.llegar.autobus.descripcion1}]]</li>
+                            <li>[[#{ubicacion.llegar.autobus.descripcion2}]]</li>
+                            <li>[[#{ubicacion.llegar.autobus.descripcion3}]]</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- By Minibus -->
+                <div  class="d-flex justify-content-between p-3 ">
+                    <div sec:authorize="hasRole('ROLE_ADMIN')" class="child d-flex flex-column gap-1 align-items-start flex-grow-0 me-2" style="min-width: auto;">
+                        <a th:href="@{/informacion/modifica/10}" class="btn btn-success btn-sm">
+                            <i class="fas fa-pencil"></i> [[#{accion.actualizar}]]
+                        </a>
+                    </div>
+                    <div class="child flex-grow-1 me-2">
+                        <img th:src="@{${informaciones[9].rutaImagen}}" height="300" alt="By Minibus to Santa Teresa" />
+                    </div>
+                    <div class="child flex-grow-1 ms-2 hotel-text" style="font-size: 1.5rem; line-height: 1.8; font-family: sans-serif;">
+                        <h2>[[#{ubicacion.llegar.minibus}]]</h2>
+                        <ul>
+                            <li>[[#{ubicacion.llegar.minibus.descripcion1}]]</li>
+                            <li>[[#{ubicacion.llegar.minibus.descripcion2}]]</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3933.4424807692167!2d-85.16845848831878!3d9.643180379030749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f9f6ef50725f341%3A0xb8227a1ad7b51a1d!2sHotel%20Luz%20de%20Luna!5e0!3m2!1ses-419!2scr!4v1733435198854!5m2!1ses-419!2scr" 
+                            width="600" 
+                            height="450" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </section>
+
+            </section>
+            <!-- 4 Fragmento que se utiliza en la página modifca.html -->
+            <section th:fragment="editarInformacion2">
+                <div class="row">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-8">
+
+                        <form method="POST"
+                              th:action="@{/informacion/guardar}" 
+                              th:object="${informacion}"
+                              class="was-validated"                          
+                              enctype="multipart/form-data">
+                            <input type="hidden" name="idInformacion" th:field="*{idInformacion}"/>
+                            <input type="hidden" name="rutaImagen" th:field="*{rutaImagen}"/>
+                            <section th:replace="~{informacion/fragmentos :: botonesEditar2}"/>
+                            <div id=details>
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h4>[[#{accion.actualizar}]]</h4>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="mb-3">
+                                                        <label for="descripcion">subpagina</label>
+                                                        <input type="text" class="form-control" 
+                                                               name="subpagina" th:field="*{subpagina}"
+                                                               required="true">
+                                                    </div>
+                                                    Beach Activities
+                                                    <div class="mb-3">
+                                                        <label for="imagen">Imagen</label>
+                                                        <input class="form-control" type="file" name="imagenFile"
+                                                               onchange="readURL(this);" />
+                                                        <img id="blah" th:src="@{${informacion.rutaImagen}}" alt="your image" height="200"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5 Fragmento que se utiliza en el fragmento anterior -->
+            <section th:fragment="botonesEditar2">
+                <div class="container py-4 mb-4 bg-light">
+                    <div class="row">
+                        <div class="col-md-4 d-grid">
+                            <a th:href="@{/informacion/ubicacion}" class="btn btn-primary">
+                                <i class="fas fa-arrow-left"></i> [[#{accion.regresar}]]
+                            </a>
+                        </div>
+                        <div class="col-md-4 d-grid">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-check"></i> [[#{accion.guardar}]]
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+
+
+    </body>
+</html>

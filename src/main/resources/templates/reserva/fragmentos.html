@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html  xmlns="http://www.w3.org/1999/xhtml" 
+       xmlns:th="http://www.thymeleaf.org">  <!-- Añadir librerías -->
+    <head th:replace="~{layout/plantilla :: head}">
+        <title>Esto no sale...</title>
+        <meta charset="UTF-8"/>  
+
+    </head>
+    <body> 
+        <section th:fragment="agregarReserva" class="container">    
+            <!-- Mensaje de alerta si las fechas no están disponibles -->
+            <div>
+                <p><br></br><br></br></p>
+            </div>
+            <div class='text-center'>
+                <div th:if="${fechaNoDisponible}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <span th:text="#{fechaNoDisponible}">Las fechas seleccionadas no están disponibles. Por favor, elija otro rango.</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                <div th:if="${reservaExitoso}" class="alert alert-success alert-dismissible fade show" role="alert">
+                    <span th:text="#{reservaExitoso}">La reserva se ha realizado con éxito.</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+
+
+            </div>
+
+            <form th:action="@{/reserva/consultarDisponibilidad}" 
+                  th:object="${reserva}" 
+                  method="POST" 
+                  class="was-validated">
+
+                <!-- Título del formulario -->
+                <div class="text-center mb-4">
+                    <h3 th:text="#{consultarDisponibilidad.titulo}">Consultar Disponibilidad</h3>
+                    <p th:text="#{consultarDisponibilidad.descripcion}">Por favor, complete los detalles para consultar la disponibilidad de la habitación.</p>
+                </div>
+
+                <!-- Campo para seleccionar habitación -->
+                <div class="mb-3">
+                    <label for="id_habitacion" class="form-label"><strong>[[#{reserva.id_habitacion}]]</strong></label>
+                    <select class="form-select" th:field="*{idHabitacion}" id="id_habitacion" required>
+                        <option value="" disabled selected>[[#{reserva.seleccioneHabitacion}]]</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                    </select>
+                </div>
+
+                <!-- Campo para seleccionar fecha inicial -->
+                <div class="mb-3">
+                    <label for="fecha_inicial" class="form-label"><strong>[[#{reserva.fecha_inicial}]]</strong></label>
+                    <input type="date" class="form-control" th:field="*{fechaInicial}" id="fecha_inicial" required />
+                </div>
+
+                <!-- Campo para seleccionar fecha final -->
+                <div class="mb-3">
+                    <label for="fecha_final" class="form-label"><strong>[[#{reserva.fecha_final}]]</strong></label>
+                    <input type="date" class="form-control" th:field="*{fechaFinal}" id="fecha_final" required />
+                </div>
+
+                <!-- Botón de consulta -->
+                <div class="text-center">
+                    <button class="btn btn-success" type="submit" th:text="#{consultarDisponibilidad.btn}">Consultar Disponibilidad</button>
+                </div>
+
+            </form>
+
+            <div th:if="${fechaDisponible}" class="modal fade" id="modalReserva" tabindex="-1" aria-labelledby="modalReservaLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modalReservaLabel" th:text="#{modalReserva.titulo}">Confirmar Reserva</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p th:text="#{modalReserva.descripcion}">¿Deseas proceder con la reserva?</p>
+                            <p><strong th:text="#{modalReserva.habitacion}">Habitación:</strong> <span th:text="${reserva.idHabitacion}"></span></p>
+                            <p><strong th:text="#{modalReserva.fechaInicial}">Fecha Inicial:</strong> <span th:text="${reserva.fechaInicial}"></span></p>
+                            <p><strong th:text="#{modalReserva.fechaFinal}">Fecha Final:</strong> <span th:text="${reserva.fechaFinal}"></span></p>
+                        </div>
+                        <div class="modal-footer justify-content-center">
+                            <form th:action="@{/reserva/reservar}" method="GET" class="w-100">
+                                <input type="hidden" th:value="${reserva.idHabitacion}" name="idHabitacion" />
+                                <input type="hidden" th:value="${reserva.fechaInicial}" name="fechaInicial" />
+                                <input type="hidden" th:value="${reserva.fechaFinal}" name="fechaFinal" />
+                                <button type="submit" class="btn btn-success w-100" th:text="#{modalReserva.btn}">Proceder con la reserva</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+        </section> <!-- Cierre correcto de la sección -->
+
+        <section th:fragment="reservar" class="container my-5">
+            <div th:if="${sinIniciar}" class="alert alert-warning alert-dismissible fade show text-center" role="alert">
+                <span th:text="#{alerta.sesion}">Si quiere que su usuario se vea registrado, inicie sesión</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <div class="text-center mb-4">
+                <p class="h4" th:text="#{datosReserva.titulo}">Datos de la reserva:</p>
+                <p><strong th:text="#{datosReserva.habitacion}">Habitación:</strong> <span th:text="${reserva.idHabitacion}"></span></p>
+                <p><strong th:text="#{datosReserva.fechaInicial}">Fecha Inicial:</strong> <span th:text="${reserva.fechaInicial}"></span></p>
+                <p><strong th:text="#{datosReserva.fechaFinal}">Fecha Final:</strong> <span th:text="${reserva.fechaFinal}"></span></p>
+            </div>
+
+            <div class="d-flex justify-content-center">
+                <div class="card p-4" style="max-width: 400px; width: 100%;">
+                    <form th:action="@{/reserva/guardar}" method="POST">
+                        <input type="hidden" th:value="${reserva.idHabitacion}" name="idHabitacion" />
+                        <input type="hidden" th:value="${reserva.fechaInicial}" name="fechaInicial" />
+                        <input type="hidden" th:value="${reserva.fechaFinal}" name="fechaFinal" />
+                        <input type="hidden" th:value="${reserva.idUsuario}" name="idUsuario" />
+
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label" th:text="#{formulario.nombre}">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Nombre" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="apellido" class="form-label" th:text="#{formulario.apellido}">Apellido</label>
+                            <input type="text" id="apellido" name="apellido" class="form-control" placeholder="Apellido" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="correo" class="form-label" th:text="#{formulario.correo}">Correo Electrónico</label>
+                            <input type="email" id="correo" name="correo" class="form-control" placeholder="Correo Electrónico" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="telefono" class="form-label" th:text="#{formulario.telefono}">Teléfono</label>
+                            <input type="text" id="telefono" name="telefono" class="form-control" placeholder="Teléfono" required />
+                        </div>
+
+                        <!-- Información de la tarjeta -->
+                        <div class="mb-3">
+                            <label for="nombreTarjeta" class="form-label" th:text="#{formulario.nombreTarjeta}">Nombre en la Tarjeta</label>
+                            <input type="text" id="nombreTarjeta" name="nombreTarjeta" class="form-control" placeholder="Nombre en la Tarjeta" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="numeroTarjeta" class="form-label" th:text="#{formulario.numeroTarjeta}">Número de Tarjeta</label>
+                            <input type="text" id="numeroTarjeta" name="numeroTarjeta" class="form-control" placeholder="Número de Tarjeta" required />
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <label for="fechaVencimiento" class="form-label" th:text="#{formulario.fechaVencimiento}">Fecha de Vencimiento</label>
+                                <input type="text" id="fechaVencimiento" name="fechaVencimiento" class="form-control" placeholder="MM/AA" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="cvv" class="form-label" th:text="#{formulario.cvv}">CVV</label>
+                                <input type="text" id="cvv" name="cvv" class="form-control" placeholder="CVV" required />
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 mt-3" th:text="#{formulario.btn}">Reservar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+
+        <section th:fragment="listado" style="margin-top: 20px">
+            <div>
+                <div class="row">
+                    <!-- Botón para mostrar todas las reservas -->
+                    <div class="col-md-12 d-flex justify-content-center mb-3">
+                        <a th:href="@{/reserva/listado?mostrarTodas=true}" class="btn btn-primary">
+                            [[#{reserva.mostrarTodas}]]
+                        </a>
+                    </div>
+                </div>
+                <div class="row">
+                    <!-- Columna para el total de reservas -->
+                    <div class="col-md-12 d-flex justify-content-center mb-3">
+                        <div class="card text-center text-white bg-success m-3">
+                            <div class="card-body">
+                                <h3>[[#{reserva.total}]]</h3>
+                                <h4><i class="fas fa-layer-group"></i> [[${totalReservas}]] </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Columna para la tabla de reservas -->
+                    <div class="col-md-12">
+                        <div class="card" style="background-color: #b9bf9c;">
+                            <div class="card-header" style="background-color: #a1a78d;">
+                                <h3 style="color: white">[[#{reserva.listado}]]</h3>
+                            </div>
+                            <div class="card-body">
+                                <div th:if="${reservas != null and !reservas.empty}">
+                                    <table class="custom-striped" style="width: 100%; border-collapse: collapse; text-align: center;">
+                                        <thead>
+                                            <tr>
+                                                <th style="font-size: 20px">[[#{reserva.idReserva}]]</th>
+                                                <th style="font-size: 20px">[[#{reserva.fechaInicial}]]</th>
+                                                <th style="font-size: 20px">[[#{reserva.fechaFinal}]]</th>
+                                                <th style="font-size: 20px">[[#{reserva.idHabitacion}]]</th>
+                                                <th style="font-size: 20px">[[#{reserva.correo}]]</th>
+                                                <th style="font-size: 20px">[[#{reserva.nombre}]]</th>
+                                                <th style="font-size: 20px" sec:authorize="hasRole('ROLE_ADMIN')">[[#{reserva.acciones}]]</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr th:each="r : ${reservas}">
+                                                <td class="col-1" style="font-size: 25px">[[${r.idReserva}]]</td>
+                                                <td class="col-2" style="font-size: 25px">[[${r.fechaInicial}]]</td>
+                                                <td class="col-2" style="font-size: 25px">[[${r.fechaFinal}]]</td>
+                                                <td class="col-1" style="font-size: 25px">[[${r.idHabitacion}]]</td>
+                                                <td class="col-2" style="font-size: 25px">[[${r.correo}]]</td>
+                                                <td class="col-2" style="font-size: 25px">[[${r.nombre}]]</td>
+                                                <td sec:authorize="hasRole('ROLE_ADMIN')">
+                                                    <a th:href="@{/reserva/eliminar/}+${r.idReserva}" class="btn btn-danger" style="font-size: 20px; padding: 12px 20px;  text-align: center;">
+                                                        <i style="font-size: 18px;" class="fas fa-trash"></i> [[#{accion.eliminar}]]
+                                                    </a>
+                                                    <a th:href="@{/reserva/modificar/}+${r.idReserva}" class="btn btn-success" style="font-size: 20px; padding: 12px 20px; text-align: center;">
+                                                        <i style="font-size: 18px;" class="fas fa-pencil"></i> [[#{accion.actualizar}]]
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div th:if="${reservas == null or reservas.empty}">
+                                    <h3>[[#{lista.vacia}]]</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </body>
+</html>

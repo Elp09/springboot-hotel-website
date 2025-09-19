@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+
+<html  xmlns="http://www.w3.org/1999/xhtml" 
+       xmlns:th="http://www.thymeleaf.org">  <!-- Añadir librerías -->
+    <head th:replace="~{layout/plantilla :: head}">
+        <title>Esto no sale...</title>
+        <meta charset="UTF-8"/>  
+
+    </head>
+
+    <body style="background-color: #b9bf9c;">
+        <div class="full-page-container">
+            <header th:replace="~{layout/plantilla :: header}">   <!-- ~ se pone con ALT + 126 (esto es para que tome como plantilla layout-->
+
+            </header>
+
+            <section th:replace="~{reserva/fragmentos :: reservar}"></section>
+
+
+            <footer th:replace="~{layout/plantilla :: footer}">            
+            </footer>   
+        </div>
+        
+    </body>
+</html>

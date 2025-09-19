@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html  xmlns="http://www.w3.org/1999/xhtml" 
+       xmlns:th="http://www.thymeleaf.org">  <!-- Añadir librerías -->
+    <head th:replace="~{layout/plantilla :: head}">
+        <title>Esto no sale...</title>
+        <meta charset="UTF-8"/>  
+
+    </head>
+    <body style="background-color: #b9bf9c;"> 
+        <section th:fragment="listadoHabitaciones" style="margin-top: 20px">
+            <div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card" style="background-color: #aea180;">
+                            <div class="card-header" style="background-color: #60492C;">
+                                <h3 style="color: white">[[#{habitacion.listado}]]</h3>
+                            </div>
+                            <div class="card-body">
+                                <div th:if='${habitaciones != null and !habitaciones.empty}' >                                                                  
+                                    <table class="custom-striped" style="width: 100%; border-collapse: collapse; text-align: center;">
+                                        <thead>
+                                            <tr>
+                                                <th style ="font-size: 20px">[[#{habitacion.idHabitacion}]]</th>
+                                                <th style ="font-size: 20px">[[#{habitacion.maxPersonas}]]</th>
+                                                <th style ="font-size: 20px">[[#{habitacion.numeroCamas}]]</th>
+                                                <th style ="font-size: 20px">[[#{habitacion.amenidades}]]</th>
+                                                <th style ="font-size: 20px">[[#{habitacion.imagenes}]]</th>
+                                                <th style ="font-size: 20px">[[#{habitacion.precio}]]</th>
+                                                <th style ="font-size: 20px" sec:authorize="hasRole('ROLE_ADMIN')">[[#{habitacion.acciones}]]</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr th:each="h : ${habitaciones}">
+                                                <td class="col-1" style ="font-size: 25px">[[${h.idHabitacion}]]</td>
+                                                <td class="col-1" style ="font-size: 25px">[[${h.maxPersonas}]] <i class="fa-solid fa-person" style ="font-size: 25px"></i></td>
+                                                <td class="col-1" style ="font-size: 25px">[[${h.numeroCamas}]]</td>
+                                                <td class="col-1">
+                                                    <i class="fas fa-sun" th:if="${h.tieneTerraza}" title="Tiene terraza" style ="font-size: 25px"></i>
+                                                    <i class="fas fa-utensils" th:if="${h.tieneCocina}" title="Tiene cocina" style ="font-size: 25px"></i>
+                                                    <i class="fas fa-bed" th:if="${h.tieneHamaca}" title="Tiene hamaca" style ="font-size: 25px"></i>
+                                                    <i class="fas fa-fan" th:if="${h.tieneVentilador}" title="Tiene ventilador" style ="font-size: 25px"></i>
+                                                    <i class="fa-solid fa-snowflake" th:if="${h.tieneAireAcondicionado}" title="Tiene aire acondicionado" style ="font-size: 25px"></i>
+                                                    <i class="fa-solid fa-box" th:if="${h.tieneRefrigerador}" title="Tiene refrigerador" style ="font-size: 25px"></i>
+                                                    <i class="fas fa-water" th:if="${h.tieneAguaCaliente}" title="Tiene agua caliente" style ="font-size: 25px"></i>
+                                                </td>                                              
+                                                <td class="col-4">
+                                                    <img th:src="@{${h.rutaImagen1}}" height="auto" th:if="${h.rutaImagen1 != null}" style="max-width: 80%" />
+                                                </td>                                             
+                                                <td class="col-2" th:text="'$' + ${h.precioBajo} + ' - ' + '$' + ${h.precioAlto}" style ="font-size: 25px"></td>
+                                                <td>
+                                                    <a th:href="@{/habitacion/detalle/}+${h.idHabitacion}" 
+                                                       class="btn btn-info">
+                                                        [[#{habitacion.informacion}]]
+                                                    </a>
+                                                </td>                                            
+                                                <td sec:authorize="hasRole('ROLE_ADMIN')">
+                                                    <a th:href="@{/habitacion/eliminar/}+${h.idHabitacion}" class="btn btn-danger" style="font-size: 20px; padding: 12px 20px; margin-bottom:10px; text-align: center;">
+                                                        <i style="font-size: 18px;" class="fas fa-trash"></i> [[#{accion.eliminar}]]
+                                                    </a>
+                                                    <a th:href="@{/habitacion/modificar/}+${h.idHabitacion}" class="btn btn-success" style="font-size: 20px; padding: 12px 20px; text-align: center;">
+                                                        <i style="font-size: 18px;" class="fas fa-pencil"></i> [[#{accion.actualizar}]]
+                                                    </a>
+                                                </td>
+                                            </tr>                                               
+                                        </tbody>
+                                    </table>
+                                    <div style="display: flex; gap: 10px; background-color: beige; padding-left: 8px">
+                                        <h5 style="margin-top: 10px; font-size: 25px">[[#{habitacion.simbologia}]]</h5>
+                                    </div>
+                                    <ul style="list-style-type: none; padding-left: 8px; margin: 0; background-color: beige; font-size: 25px">
+                                        <li><i class="fas fa-sun" title="Tiene terraza" style ="font-size: 25px"></i> = [[#{habitacion.tieneTerraza}]]</li>
+                                        <li><i class="fas fa-utensils" title="Tiene cocina" style ="font-size: 25px"></i> = [[#{habitacion.tieneCocina}]]</li>
+                                        <li><i class="fas fa-bed" title="Tiene hamaca" style ="font-size: 25px"></i> = [[#{habitacion.tieneHamaca}]]</li>
+                                        <li><i class="fas fa-fan" title="Tiene ventilador" style ="font-size: 25px"></i> = [[#{habitacion.tieneVentilador}]]</li>
+                                        <li><i class="fa-solid fa-snowflake" title="Tiene aire acondicionado" style ="font-size: 25px"></i> = [[#{habitacion.tieneAireAcondicionado}]]</li>
+                                        <li><i class="fa-solid fa-box" title="Tiene refrigerador" style ="font-size: 25px"></i> = [[#{habitacion.tieneRefrigerador}]]</li>
+                                        <li><i class="fas fa-water" title="Tiene agua caliente" style ="font-size: 25px"></i> = [[#{habitacion.tieneAguaCaliente}]]</li>
+                                    </ul>
+                                </div>
+                                <div th:if='${habitaciones == null or habitaciones.empty}'>
+                                    <h3>[[#{lista.vacia}]]</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                   
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 Fragmento que se utiliza en la página modifca.html -->
+        <section th:fragment="editarHabitacion">
+            <div class="row">
+                <div class="col-md-2"></div>
+                <div class="col-md-8">
+                    <form method="POST"
+                          th:action="@{/habitacion/guardar}" 
+                          th:object="${habitacion}"
+                          class="was-validated"                          
+                          enctype="multipart/form-data">
+                        <input type="hidden" name="idHabitacion" th:field="*{idHabitacion}"/>
+
+                        <input type="hidden" name="rutaImagen1" th:field="*{rutaImagen1}"/>
+
+                        <section th:replace="~{habitacion/fragmentos :: botonesEditar}"/>
+                        <div id=details>
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="card">
+                                            <div class="card-header" style= "background-color: #60492C;">
+                                                <h4 style="color: white">[[#{accion.actualizar}]]</h4>
+                                            </div>
+                                            <div class="card-body" style="background-color: #B9BF9C">
+                                                <div class="mb-3">
+                                                    <label for="idHabitacion">[[#{habitacion.idHabitacion}]]</label>
+                                                    <input type="text" class="form-control" 
+                                                           name="idHabitacion" th:field="*{idHabitacion}" required="true">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="maxPersonas">[[#{habitacion.maxPersonas}]]</label>
+                                                    <input type="number" class="form-control" 
+                                                           name="maxPersonas" th:field="*{maxPersonas}" required="true">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="numeroCamas">[[#{habitacion.numeroCamas}]]</label>
+                                                    <input type="number" class="form-control" 
+                                                           name="numeroCamas" th:field="*{numeroCamas}" required="true">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="tieneTerraza">[[#{habitacion.tieneTerraza}]]</label>
+                                                    <input class="form-check-input" 
+                                                           type="checkbox" 
+                                                           name="tieneTerraza" 
+                                                           id="tieneTerraza"
+                                                           th:field="*{tieneTerraza}">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="tieneCocina">[[#{habitacion.tieneCocina}]]</label>
+                                                    <input class="form-check-input" 
+                                                           type="checkbox" 
+                                                           name="tieneCocina" 
+                                                           id="tieneCocina"
+                                                           th:field="*{tieneCocina}">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="tieneHamaca">[[#{habitacion.tieneHamaca}]]</label>
+                                                    <input class="form-check-input" 
+                                                           type="checkbox" 
+                                                           name="tieneHamaca" 
+                                                           id="tieneHamaca"
+                                                           th:field="*{tieneHamaca}">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="tieneVentilador">[[#{habitacion.tieneVentilador}]]</label>
+                                                    <input class="form-check-input" 
+                                                           type="checkbox" 
+                                                           name="tieneVentilador" 
+                                                           id="tieneVentilador"
+                                                           th:field="*{tieneVentilador}">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="tieneAireAcondicionado">[[#{habitacion.tieneAireAcondicionado}]]</label>
+                                                    <input class="form-check-input" 
+                                                           type="checkbox" 
+                                                           name="tieneAireAcondicionado" 
+                                                           id="tieneAireAcondicionado"
+                                                           th:field="*{tieneAireAcondicionado}">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="tieneRefrigerador">[[#{habitacion.tieneRefrigerador}]]</label>
+                                                    <input class="form-check-input" 
+                                                           type="checkbox" 
+                                                           name="tieneRefrigerador" 
+                                                           id="tieneRefrigerador"
+                                                           th:field="*{tieneRefrigerador}">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="tieneAguaCaliente">[[#{habitacion.tieneAguaCaliente}]]</label>
+                                                    <input class="form-check-input" 
+                                                           type="checkbox" 
+                                                           name="tieneAguaCaliente" 
+                                                           id="tieneAguaCaliente"
+                                                           th:field="*{tieneAguaCaliente}">
+                                                </div>
+                                                <div class="mb-3">
+
+                                                    <label for="rutaImagen1">[[#{habitacion.rutaImagen1}]]</label>
+                                                    <input class="form-control" type="file" name="imagenFile"
+                                                           onchange="readURL(this);" />
+                                                    <img id="blah" th:src="@{${habitacion.rutaImagen1}}" alt="your image" height="200"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5 Fragmento que se utiliza en el fragmento anterior -->
+        <section th:fragment="botonesEditar">
+            <div class="container py-4 mb-4">
+                <div class="row">
+                    <div class="col-md-4 d-grid">
+                        <a th:href="@{/habitacion/listado}" class="btn btn-primary">
+                            <i class="fas fa-arrow-left"></i> [[#{accion.regresar}]]
+                        </a>
+                    </div>
+                    <div class="col-md-4 d-grid">                                
+                        <a th:href="@{/habitacion/eliminar/}+${habitacion.idHabitacion}"
+                           class="btn btn-danger">
+                            <i class="fas fa-trash"></i> [[#{accion.eliminar}]]
+                        </a>
+                    </div>
+                    <div class="col-md-4 d-grid">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-check"></i> [[#{accion.guardar}]]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6 Fragmento que se utiliza para ver los detalles de cada habitación -->
+        <section th:fragment="detalleHabitaciones">          
+            <div class= "mb-4">
+                <h1 class="text-start" style="color: #60492C;; font-size: 2.5rem;font-weight: bold; margin-bottom: 20px"> 
+                    [[#{habitacion.detalle.titulo}]]<span th:text="${habitacion.idHabitacion}"></span>
+                </h1>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="card" style="margin-bottom: 20px; margin-right: 20px">
+                        <div class="card-header text-white" style= "background-color: #60492C; font-size: 1.5rem;">
+                            [[#{habitacion.detalle.informacion}]]
+                        </div>
+                        <div class="card-body" style="font-size: 1.2rem;">                                     
+                            <p>[[#{habitacion.detalle.descripcion}]]</p>
+                            <p><i class="fa-solid fa-person" style ="font-size: 25px"></i><strong> [[#{habitacion.maxPersonas}]]: </strong> <span th:text="${habitacion.maxPersonas}"></span></p>
+                            <p><i class="fa-solid fa-bed"></i><strong> [[#{habitacion.numeroCamas}]]: </strong> <span th:text="${habitacion.numeroCamas}"></span></p>
+                            <p><i class="fas fa-sun" title="Tiene terraza" style ="font-size: 25px"></i><strong> [[#{habitacion.tieneTerraza}]]: </strong> <span th:text="${habitacion.tieneTerraza} ? '&#xf00c;' : '&#xf00d;'" class="fa"></span></p>
+                            <p><i class="fas fa-utensils" title="Tiene cocina" style ="font-size: 25px"></i><strong> [[#{habitacion.tieneCocina}]]: </strong> <span th:text="${habitacion.tieneCocina} ? '&#xf00c;' : '&#xf00d;'" class="fa"></span></p>
+                            <p><i class="fas fa-bed" title="Tiene hamaca" style ="font-size: 25px"></i><strong> [[#{habitacion.tieneHamaca}]]: </strong> <span th:text="${habitacion.tieneHamaca} ? '&#xf00c;' : '&#xf00d;'" class="fa"></span></p>
+                            <p><i class="fas fa-fan" title="Tiene ventilador" style ="font-size: 25px"></i><strong> [[#{habitacion.tieneVentilador}]]: </strong> <span th:text="${habitacion.tieneVentilador} ? '&#xf00c;' : '&#xf00d;'" class="fa"></span></p>
+                            <p><i class="fa-solid fa-snowflake" title="Tiene aire acondicionado" style ="font-size: 25px"></i><strong> [[#{habitacion.tieneAireAcondicionado}]]: </strong> <span th:text="${habitacion.tieneAireAcondicionado} ? '&#xf00c;' : '&#xf00d;'" class="fa"></span></p>
+                            <p><i class="fa-solid fa-box" title="Tiene refrigerador" style ="font-size: 25px"></i><strong> [[#{habitacion.tieneRefrigerador}]]: </strong> <span th:text="${habitacion.tieneRefrigerador} ? '&#xf00c;' : '&#xf00d;'" class="fa"></span></p>
+                            <p><i class="fas fa-water" title="Tiene agua caliente" style ="font-size: 25px"></i><strong> [[#{habitacion.tieneAguaCaliente}]]: </strong> <span th:text="${habitacion.tieneAguaCaliente} ? '&#xf00c;' : '&#xf00d;'" class="fa"></span></p>
+                            <p><i class="fas fa-coins" style="font-size: 25px;"></i><strong> [[#{habitacion.precio}]]: </strong> <span th:text="'$' + ${habitacion.precioBajo} + ' - ' + '$' + ${habitacion.precioAlto}"></span></p>
+                        </div>                       
+                    </div>
+                    <div>
+                        <a th:href="@{/habitacion/listado}" class="btn btn-primary" style="font-size: 1.2rem;"><i class="fas fa-arrow-left"></i>
+                            [[#{habitacion.detalle.regresar}]]
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-5 d-flex flex-column text-center">          
+                    <div class="slider-box">
+                        <ul class="slider-box-ul">
+                            <li class="slider-box-li">
+                                <img th:src="@{${habitacion.rutaImagen1}}" class="slider-box img"/>
+                            </li>
+                            <li>
+                                <img th:src="@{${habitacion.rutaImagen2}}" class="slider-box img"/>
+                            </li>
+                            <li>
+                                <img th:src="@{${habitacion.rutaImagen3}}" class="slider-box img"/>
+                            </li>
+                        </ul>                          
+                    </div>                                       
+                    <a th:href="@{/reserva/agregar}" class="btn btn-lg" style="font-size: 1.2rem; margin-left: 120px; background-color: #674713; color: white">
+                        <strong>[[#{habitacion.detalle.disponibilidad}]]</strong>
+                    </a>
+                </div>
+            </div>          
+        </section>   
+    </body>
+</html>
+
+
+

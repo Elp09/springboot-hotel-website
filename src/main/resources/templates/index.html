@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- Esta es mi primera página html dinámica -->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}">
+        <title>Esto no sale...</title>
+        <meta charset="UTF-8"/>  
+
+    </head>
+    <body style="background-color: #b9bf9c;">
+        <div class="full-page-container">
+            <header th:replace="~{layout/plantilla :: header}"/>
+            <div class="my-5"></div> <!-- Adds vertical spacing -->
+
+
+            <div class="d-flex justify-content-between p-3 ">
+                <div class="child flex-grow-1 me-2">
+                    <img src="https://luzdelunahotel.com/assets/fotos-hotel/jardinparte1/IMG_0039.JPG" height="500" alt="alt" />
+                </div>
+                <div class="child flex-grow-1 ms-2 hotel-text" style="font-size: 1.5rem; line-height: 1.8; font-family: sans-serif; margin-top: 80px;">
+                    <span th:text="#{hotel.welcome}"></span><br />
+                    <span th:text="#{hotel.description}"></span>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between p-3 ">
+                <div class="child flex-grow-1 ms-2 hotel-text" style="font-size: 1.5rem; line-height: 1.8; font-family: sans-serif;">
+                    <span th:text="#{hotel.pool}"></span><br />
+                    <span th:text="#{hotel.pool.description}"></span>
+                </div>
+            </div>
+
+
+
+        </div>
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+
+    </body>
+</html>

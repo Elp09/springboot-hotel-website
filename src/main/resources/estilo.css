@@ -1,0 +1,32 @@
+body {
+    font-family: Arial, sans-serif, strong;
+    color: red;
+    margin: 0;
+    padding: 0;
+    
+}
+
+.hero {
+    background: url('/images/hero-bg.jpg') no-repeat center center/cover;
+    color: red;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+}
+
+.about-section {
+    padding: 50px 0;
+}
+
+.footer {
+    padding: 20px 0;
+}
